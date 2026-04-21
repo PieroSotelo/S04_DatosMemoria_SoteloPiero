@@ -1,0 +1,40 @@
+<div class="container">
+  <h2>Lista de Especies de Mascotas</h2>
+
+  <div class="formulario">
+    <input [(ngModel)]="nombre" placeholder="Nombre de la mascota">
+    <input [(ngModel)]="especie" placeholder="Especie de la mascota">
+    <input type="number" [(ngModel)]="edad" placeholder="Edad de la mascota">
+
+    <div class="acciones-formulario">
+      <button class="primario" (click)="guardar()">{{ editando ? 'Guardar cambios' : 'Agregar mascota' }}</button>
+      <button *ngIf="editando" class="secundario" (click)="limpiar()">Cancelar</button>
+    </div>
+  </div>
+
+  <table *ngIf="mascotas.length">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Especie</th>
+        <th>Edad</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let mascota of mascotas">
+        <td data-label="ID">{{ mascota.id }}</td>
+        <td data-label="Nombre">{{ mascota.nombre }}</td>
+        <td data-label="Especie">{{ mascota.especie }}</td>
+        <td data-label="Edad">{{ mascota.edad }}</td>
+        <td class="acciones" data-label="Acciones">
+          <button class="editar" (click)="editar(mascota)">Editar</button>
+          <button class="eliminar" (click)="eliminar(mascota.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="vacio" *ngIf="!mascotas.length">No hay mascotas registradas.</p>
+</div>
